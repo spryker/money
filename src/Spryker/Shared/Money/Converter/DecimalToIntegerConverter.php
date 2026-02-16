@@ -25,6 +25,7 @@ class DecimalToIntegerConverter implements DecimalToIntegerConverterInterface
      */
     public function convert($value)
     {
+        /** @phpstan-ignore function.alreadyNarrowedType */
         if (!is_float($value)) {
             throw new InvalidConverterArgumentException(sprintf(
                 'Only float values allowed for conversion to int. Current type is "%s"',

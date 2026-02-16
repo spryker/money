@@ -71,6 +71,7 @@ class MoneyBuilder implements MoneyBuilderInterface
      */
     public function fromInteger($amount, $isoCode = null)
     {
+        /** @phpstan-ignore function.alreadyNarrowedType */
         if (!is_int($amount)) {
             throw new InvalidAmountArgumentException(sprintf(
                 'Current amount was expected to be int. Current type is "%s"',
@@ -91,6 +92,7 @@ class MoneyBuilder implements MoneyBuilderInterface
      */
     public function fromFloat($amount, $isoCode = null)
     {
+        /** @phpstan-ignore function.alreadyNarrowedType */
         if (!is_float($amount)) {
             throw new InvalidAmountArgumentException(sprintf(
                 'Current amount was expected to be float. Current type is "%s"',
@@ -111,6 +113,7 @@ class MoneyBuilder implements MoneyBuilderInterface
      */
     public function fromString($amount, $isoCode = null)
     {
+        /** @phpstan-ignore function.alreadyNarrowedType */
         if (!is_string($amount)) {
             throw new InvalidAmountArgumentException(sprintf(
                 'Current amount was expected to be string. Current type is "%s"',

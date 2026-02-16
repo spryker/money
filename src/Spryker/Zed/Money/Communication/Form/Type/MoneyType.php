@@ -213,6 +213,7 @@ class MoneyType extends AbstractType
     {
         /** @var \Generated\Shared\Transfer\MoneyValueTransfer $viewData */
         $viewData = $form->getViewData();
+        /** @phpstan-ignore function.alreadyNarrowedType */
         if (!method_exists($viewData, 'getCurrency')) {
             throw new Exception(sprintf(
                 'Transfer object "%s" missing "%s" method which should provide currency transfer for current formType.',
