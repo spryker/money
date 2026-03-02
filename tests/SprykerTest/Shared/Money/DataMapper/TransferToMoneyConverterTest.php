@@ -35,9 +35,6 @@ class TransferToMoneyConverterTest extends Unit
      */
     public const CURRENCY = 'EUR';
 
-    /**
-     * @return void
-     */
     public function testConvertShouldReturnMoney(): void
     {
         $isoCodeTransfer = new CurrencyTransfer();

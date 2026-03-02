@@ -27,9 +27,6 @@ class MoneyDataProvider
      */
     protected $storeFacade;
 
-    /**
-     * @param \Spryker\Zed\Money\Dependency\Facade\MoneyToStoreInterface $storeFacade
-     */
     public function __construct(MoneyToStoreInterface $storeFacade)
     {
         $this->storeFacade = $storeFacade;

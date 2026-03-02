@@ -93,9 +93,6 @@ class MoneyFactory extends AbstractFactory
         );
     }
 
-    /**
-     * @return \Spryker\Client\Money\Dependency\Client\MoneyToCurrencyClientInterface
-     */
     public function getCurrencyClient(): MoneyToCurrencyClientInterface
     {
         return $this->getProvidedDependency(MoneyDependencyProvider::CLIENT_CURRENCY);
@@ -147,9 +144,6 @@ class MoneyFactory extends AbstractFactory
         return new DecimalToIntegerConverter();
     }
 
-    /**
-     * @return \Spryker\Client\Money\Dependency\Client\MoneyToLocaleClientInterface
-     */
     public function getLocaleClient(): MoneyToLocaleClientInterface
     {
         return $this->getProvidedDependency(MoneyDependencyProvider::CLIENT_LOCALE);

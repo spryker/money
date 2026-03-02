@@ -16,9 +16,6 @@ class MoneyFormatter implements MoneyFormatterWithTypeInterface
      */
     protected $formatterCollection;
 
-    /**
-     * @param \Spryker\Shared\Money\Formatter\MoneyFormatterCollectionInterface $moneyFormatterCollection
-     */
     public function __construct(MoneyFormatterCollectionInterface $moneyFormatterCollection)
     {
         $this->formatterCollection = $moneyFormatterCollection;

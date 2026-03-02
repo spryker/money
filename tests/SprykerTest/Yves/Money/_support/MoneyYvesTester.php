@@ -47,9 +47,6 @@ class MoneyYvesTester extends Actor
      */
     protected const LOCALE_DE = 'de_DE';
 
-    /**
-     * @return void
-     */
     public function addDependencies(): void
     {
         $this->setDependency(LocaleDependencyProvider::LOCALE_CURRENT, static::LOCALE_DE);

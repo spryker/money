@@ -30,11 +30,6 @@ class MoneyBuilder implements MoneyBuilderInterface
      */
     protected $defaultIsoCode;
 
-    /**
-     * @param \Spryker\Shared\Money\Mapper\MoneyToTransferMapperInterface $moneyToTransferConverter
-     * @param \Spryker\Shared\Money\Converter\DecimalToIntegerConverterInterface $decimalToIntegerConverter
-     * @param string|null $defaultIsoCode
-     */
     public function __construct(
         MoneyToTransferMapperInterface $moneyToTransferConverter,
         DecimalToIntegerConverterInterface $decimalToIntegerConverter,

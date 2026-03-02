@@ -24,9 +24,6 @@ class MoneyToCurrencyClientBridge implements MoneyToCurrencyClientInterface
         $this->currencyClient = $currencyClient;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\CurrencyTransfer
-     */
     public function getCurrent(): CurrencyTransfer
     {
         return $this->currencyClient->getCurrent();

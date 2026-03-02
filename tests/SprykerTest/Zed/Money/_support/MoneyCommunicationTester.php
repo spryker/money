@@ -29,9 +29,6 @@ class MoneyCommunicationTester extends Actor
 {
     use _generated\MoneyCommunicationTesterActions;
 
-    /**
-     * @return void
-     */
     public function clearLocaleCacheForMoneyFormatter(): void
     {
         $moneyFormatter = new ReflectionClass(IntlMoneyFormatterWithoutCurrency::class);

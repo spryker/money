@@ -72,11 +72,6 @@ class MoneyDependencyProvider extends AbstractBundleDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Yves\Kernel\Container $container
-     *
-     * @return \Spryker\Yves\Kernel\Container
-     */
     protected function addLocaleClient(Container $container): Container
     {
         $container->set(static::CLIENT_LOCALE, function (Container $container): MoneyToLocaleClientInterface {
@@ -102,11 +97,6 @@ class MoneyDependencyProvider extends AbstractBundleDependencyProvider
         return $intlMoneyParser;
     }
 
-    /**
-     * @param string $locale
-     *
-     * @return \NumberFormatter
-     */
     protected function getNumberFormatter(string $locale): NumberFormatter
     {
         $numberFormatter = new NumberFormatter(

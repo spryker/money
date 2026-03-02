@@ -49,11 +49,6 @@ class MoneyDependencyProvider extends AbstractDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Client\Kernel\Container $container
-     *
-     * @return \Spryker\Client\Kernel\Container
-     */
     protected function addCurrencyClient(Container $container): Container
     {
         $container->set(static::CLIENT_CURRENCY, function ($container) {
@@ -65,11 +60,6 @@ class MoneyDependencyProvider extends AbstractDependencyProvider
         return $container;
     }
 
-    /**
-     * @param \Spryker\Client\Kernel\Container $container
-     *
-     * @return \Spryker\Client\Kernel\Container
-     */
     protected function addLocaleClient(Container $container): Container
     {
         $container->set(static::CLIENT_LOCALE, function ($container) {
@@ -144,11 +134,6 @@ class MoneyDependencyProvider extends AbstractDependencyProvider
         return $isoCurrencies;
     }
 
-    /**
-     * @param \Spryker\Client\Kernel\Container $container
-     *
-     * @return \Spryker\Client\Money\Dependency\Client\MoneyToLocaleClientInterface
-     */
     protected function getLocaleClient(Container $container): MoneyToLocaleClientInterface
     {
         return new MoneyToLocaleClientBridge(

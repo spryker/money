@@ -31,18 +31,12 @@ class MoneyFormatterTest extends Unit
      */
     public const AMOUNT = '1000';
 
-    /**
-     * @return void
-     */
     public function testConstruct(): void
     {
         $moneyFormatter = new MoneyFormatter($this->getMoneyFormatterCollectionMock());
         $this->assertInstanceOf(MoneyFormatterWithTypeInterface::class, $moneyFormatter);
     }
 
-    /**
-     * @return void
-     */
     public function testFormatShouldCallCollectionToGetFormatterAndReturnedFormatted(): void
     {
         $moneyFormatter = new MoneyFormatter($this->getMoneyFormatterCollectionMock());
@@ -75,11 +69,6 @@ class MoneyFormatterTest extends Unit
         return $moneyFormatterMock;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MoneyTransfer $moneyTransfer
-     *
-     * @return string
-     */
     public function format(MoneyTransfer $moneyTransfer): string
     {
         return $moneyTransfer->getAmount() . ' Formatted';

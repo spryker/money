@@ -37,11 +37,6 @@ abstract class AbstractIntlMoneyFormatterTest extends Unit
         return $transferToMoneyConverterMock;
     }
 
-    /**
-     * @param \Generated\Shared\Transfer\MoneyTransfer $moneyTransfer
-     *
-     * @return \Money\Money
-     */
     public function convert(MoneyTransfer $moneyTransfer): Money
     {
         $money = new Money($moneyTransfer->getAmount(), new Currency($moneyTransfer->getCurrency()->getCode()));

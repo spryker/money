@@ -38,9 +38,6 @@ class DecimalToIntegerConverterTest extends Unit
         $this->assertSame($expected, $decimalToIntegerConverter->convert($input));
     }
 
-    /**
-     * @return array
-     */
     public function convertValues(): array
     {
         return [
@@ -53,9 +50,6 @@ class DecimalToIntegerConverterTest extends Unit
         ];
     }
 
-    /**
-     * @return void
-     */
     public function testConvertInvalidInput(): void
     {
         $this->expectException(InvalidConverterArgumentException::class);

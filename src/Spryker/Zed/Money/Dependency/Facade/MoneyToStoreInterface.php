@@ -20,10 +20,5 @@ interface MoneyToStoreInterface
      */
     public function getStoreById($idStore);
 
-    /**
-     * @param bool $fallbackToDefault
-     *
-     * @return \Generated\Shared\Transfer\StoreTransfer
-     */
     public function getCurrentStore(bool $fallbackToDefault = false): StoreTransfer;
 }

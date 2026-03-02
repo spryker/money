@@ -51,18 +51,12 @@ class MoneyBuilderTest extends Unit
      */
     public const OTHER_CURRENCY = 'USD';
 
-    /**
-     * @return void
-     */
     public function testConstruct(): void
     {
         $moneyBuilder = $this->getMoneyBuilder();
         $this->assertInstanceOf(MoneyBuilderInterface::class, $moneyBuilder);
     }
 
-    /**
-     * @return void
-     */
     public function testFromIntegerWithoutCurrencyShouldReturnMoneyTransferWithDefaultCurrency(): void
     {
         $moneyBuilder = $this->getMoneyBuilder();
@@ -72,9 +66,6 @@ class MoneyBuilderTest extends Unit
         $this->assertSame(static::DEFAULT_CURRENCY, $moneyTransfer->getCurrency()->getCode());
     }
 
-    /**
-     * @return void
-     */
     public function testFromIntegerWithCurrencyShouldReturnMoneyTransfer(): void
     {
         $moneyBuilder = $this->getMoneyBuilder();
@@ -84,9 +75,6 @@ class MoneyBuilderTest extends Unit
         $this->assertSame(static::OTHER_CURRENCY, $moneyTransfer->getCurrency()->getCode());
     }
 
-    /**
-     * @return void
-     */
     public function testFromIntegerWithoutIntegerShouldThrowException(): void
     {
         $this->expectException(InvalidAmountArgumentException::class);
@@ -95,9 +83,6 @@ class MoneyBuilderTest extends Unit
         $moneyBuilder->fromInteger(static::AMOUNT_STRING);
     }
 
-    /**
-     * @return void
-     */
     public function testFromFloatWithoutCurrencyShouldReturnMoneyTransferWithDefaultCurrency(): void
     {
         $moneyBuilder = $this->getMoneyBuilder();
@@ -107,9 +92,6 @@ class MoneyBuilderTest extends Unit
         $this->assertSame(static::DEFAULT_CURRENCY, $moneyTransfer->getCurrency()->getCode());
     }
 
-    /**
-     * @return void
-     */
     public function testFromFloatWithCurrencyShouldReturnMoneyTransfer(): void
     {
         $moneyBuilder = $this->getMoneyBuilder();
@@ -119,9 +101,6 @@ class MoneyBuilderTest extends Unit
         $this->assertSame(static::OTHER_CURRENCY, $moneyTransfer->getCurrency()->getCode());
     }
 
-    /**
-     * @return void
-     */
     public function testFromFloatWithoutFloatShouldThrowException(): void
     {
         $this->expectException(InvalidAmountArgumentException::class);
@@ -130,9 +109,6 @@ class MoneyBuilderTest extends Unit
         $moneyBuilder->fromFloat(static::AMOUNT_STRING);
     }
 
-    /**
-     * @return void
-     */
     public function testFromStringWithoutCurrencyShouldReturnMoneyTransferWithDefaultCurrency(): void
     {
         $moneyBuilder = $this->getMoneyBuilder();
@@ -142,9 +118,6 @@ class MoneyBuilderTest extends Unit
         $this->assertSame(static::DEFAULT_CURRENCY, $moneyTransfer->getCurrency()->getCode());
     }
 
-    /**
-     * @return void
-     */
     public function testFromStringWithCurrencyShouldReturnMoneyTransfer(): void
     {
         $moneyBuilder = $this->getMoneyBuilder();
@@ -154,9 +127,6 @@ class MoneyBuilderTest extends Unit
         $this->assertSame(static::OTHER_CURRENCY, $moneyTransfer->getCurrency()->getCode());
     }
 
-    /**
-     * @return void
-     */
     public function testFromStringWithoutStringShouldThrowException(): void
     {
         $this->expectException(InvalidAmountArgumentException::class);
@@ -165,9 +135,6 @@ class MoneyBuilderTest extends Unit
         $moneyBuilder->fromString(static::AMOUNT_INTEGER);
     }
 
-    /**
-     * @return void
-     */
     public function testFromStringWithInvalidStringShouldThrowException(): void
     {
         $this->expectException(InvalidAmountArgumentException::class);
@@ -187,11 +154,6 @@ class MoneyBuilderTest extends Unit
         return $moneyToTransferConverterMock;
     }
 
-    /**
-     * @param \Money\Money $money
-     *
-     * @return \Generated\Shared\Transfer\MoneyTransfer
-     */
     public function convert(Money $money): MoneyTransfer
     {
         $moneyTransfer = new MoneyTransfer();
@@ -204,9 +166,6 @@ class MoneyBuilderTest extends Unit
         return $moneyTransfer;
     }
 
-    /**
-     * @return \Spryker\Shared\Money\Builder\MoneyBuilderInterface
-     */
     protected function getMoneyBuilder(): MoneyBuilderInterface
     {
         return new MoneyBuilder($this->getMoneyToTransferConverterMock(), new DecimalToIntegerConverter(), static::DEFAULT_CURRENCY);

@@ -41,18 +41,12 @@ class IntlMoneyFormatterWithCurrencyTest extends AbstractIntlMoneyFormatterTest
      */
     public const LOCALE = 'de_DE';
 
-    /**
-     * @return void
-     */
     public function testConstruct(): void
     {
         $intlMoneyFormatter = new IntlMoneyFormatterWithCurrency($this->getTransferToMoneyConverterMock(), static::LOCALE);
         $this->assertInstanceOf(MoneyFormatterInterface::class, $intlMoneyFormatter);
     }
 
-    /**
-     * @return void
-     */
     public function testFormatShouldReturnFormatted(): void
     {
         $intlMoneyFormatter = new IntlMoneyFormatterWithCurrency($this->getTransferToMoneyConverterMock(), static::LOCALE);

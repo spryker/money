@@ -17,9 +17,6 @@ class MoneyCollectionSingleStoreDataProvider extends BaseMoneyCollectionDataProv
      */
     protected $currencyFacade;
 
-    /**
-     * @param \Spryker\Zed\Money\Dependency\Facade\MoneyToCurrencyInterface $currencyFacade
-     */
     public function __construct(MoneyToCurrencyInterface $currencyFacade)
     {
         $this->currencyFacade = $currencyFacade;

@@ -57,11 +57,6 @@ class MoneyTwigPlugin extends AbstractPlugin implements TwigPluginInterface
         return $twig;
     }
 
-    /**
-     * @param \Twig\Environment $twig
-     *
-     * @return \Twig\Environment
-     */
     protected function addTwigFilters(Environment $twig): Environment
     {
         $twig->addFilter($this->getMoneyFilter());
@@ -69,11 +64,6 @@ class MoneyTwigPlugin extends AbstractPlugin implements TwigPluginInterface
         return $twig;
     }
 
-    /**
-     * @param \Twig\Environment $twig
-     *
-     * @return \Twig\Environment
-     */
     protected function addTwigFunctions(Environment $twig): Environment
     {
         $twig->addFunction($this->getMoneyFormTableFunction($twig));
@@ -81,9 +71,6 @@ class MoneyTwigPlugin extends AbstractPlugin implements TwigPluginInterface
         return $twig;
     }
 
-    /**
-     * @return \Twig\TwigFilter
-     */
     protected function getMoneyFilter(): TwigFilter
     {
         $moneyFacade = $this->getFacade();
@@ -129,11 +116,6 @@ class MoneyTwigPlugin extends AbstractPlugin implements TwigPluginInterface
         throw new WrongMoneyValueTypeException(sprintf(static::WRONG_MONEY_TYPE_ERROR_MESSAGE, static::class, gettype($money)));
     }
 
-    /**
-     * @param \Twig\Environment $twig
-     *
-     * @return \Twig\TwigFunction
-     */
     protected function getMoneyFormTableFunction(Environment $twig): TwigFunction
     {
         $options = ['is_safe' => ['html']];

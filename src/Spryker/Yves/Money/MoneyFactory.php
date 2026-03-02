@@ -147,9 +147,6 @@ class MoneyFactory extends AbstractFactory
         return new DecimalToIntegerConverter();
     }
 
-    /**
-     * @return \Spryker\Yves\Money\Dependency\Client\MoneyToLocaleClientInterface
-     */
     public function getLocaleClient(): MoneyToLocaleClientInterface
     {
         return $this->getProvidedDependency(MoneyDependencyProvider::CLIENT_LOCALE);

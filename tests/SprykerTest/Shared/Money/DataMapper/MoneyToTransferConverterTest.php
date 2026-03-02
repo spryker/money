@@ -36,9 +36,6 @@ class MoneyToTransferConverterTest extends Unit
      */
     public const CURRENCY = 'EUR';
 
-    /**
-     * @return void
-     */
     public function testConvertShouldReturnTransfer(): void
     {
         $money = new Money(static::AMOUNT, new Currency(static::CURRENCY));

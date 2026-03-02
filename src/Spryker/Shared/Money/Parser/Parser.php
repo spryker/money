@@ -23,10 +23,6 @@ class Parser implements ParserInterface
      */
     protected $moneyToTransferMapper;
 
-    /**
-     * @param \Spryker\Shared\Money\Dependency\Parser\MoneyToParserInterface $moneyParser
-     * @param \Spryker\Shared\Money\Mapper\MoneyToTransferMapperInterface $moneyToTransferMapper
-     */
     public function __construct(MoneyToParserInterface $moneyParser, MoneyToTransferMapperInterface $moneyToTransferMapper)
     {
         $this->moneyParser = $moneyParser;

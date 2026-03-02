@@ -49,9 +49,6 @@ class ParserTest extends Unit
         $this->assertSame($expectedAmount, $moneyTransfer->getAmount());
     }
 
-    /**
-     * @return array
-     */
     public function parseData(): array
     {
         return [
@@ -62,11 +59,6 @@ class ParserTest extends Unit
         ];
     }
 
-    /**
-     * @param string $locale
-     *
-     * @return \Spryker\Shared\Money\Parser\Parser
-     */
     protected function getParser(string $locale): Parser
     {
         $numberFormatter = new NumberFormatter($locale, NumberFormatter::CURRENCY);

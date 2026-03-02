@@ -54,9 +54,6 @@ class TwigMoneyServiceProviderTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -67,9 +64,6 @@ class TwigMoneyServiceProviderTest extends Unit
         );
     }
 
-    /**
-     * @return void
-     */
     public function testRegisterShouldAddFilterToTwig(): void
     {
         $moneyServiceProvider = new TwigMoneyServiceProvider();
@@ -81,9 +75,6 @@ class TwigMoneyServiceProviderTest extends Unit
         $moneyServiceProvider->register($application);
     }
 
-    /**
-     * @return void
-     */
     public function testBootShouldDoNothing(): void
     {
         $moneyServiceProvider = new TwigMoneyServiceProvider();
@@ -122,9 +113,6 @@ class TwigMoneyServiceProviderTest extends Unit
         $this->assertSame($expected, $result);
     }
 
-    /**
-     * @return array
-     */
     public function formatTestData(): array
     {
         return [
@@ -144,9 +132,6 @@ class TwigMoneyServiceProviderTest extends Unit
         ];
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\MoneyTransfer
-     */
     protected function createDeMoneyTransfer(): MoneyTransfer
     {
         $moneyTransfer = new MoneyTransfer();
@@ -158,9 +143,6 @@ class TwigMoneyServiceProviderTest extends Unit
         return $moneyTransfer;
     }
 
-    /**
-     * @return \Generated\Shared\Transfer\MoneyTransfer
-     */
     protected function createJpyMoneyTransfer(): MoneyTransfer
     {
         $moneyTransfer = new MoneyTransfer();

@@ -30,18 +30,12 @@ class MoneyFormatterCollectionTest extends Unit
      */
     public const FORMATTER = 'formatter';
 
-    /**
-     * @return void
-     */
     public function testConstruct(): void
     {
         $moneyFormatterCollection = new MoneyFormatterCollection();
         $this->assertInstanceOf(MoneyFormatterCollectionInterface::class, $moneyFormatterCollection);
     }
 
-    /**
-     * @return void
-     */
     public function testAddFormatterShouldReturnCollection(): void
     {
         $moneyFormatterCollection = new MoneyFormatterCollection();
@@ -49,9 +43,6 @@ class MoneyFormatterCollectionTest extends Unit
         $this->assertInstanceOf(MoneyFormatterCollectionInterface::class, $moneyFormatterCollection);
     }
 
-    /**
-     * @return void
-     */
     public function testGetFormatterShouldReturnAddedFormatter(): void
     {
         $moneyFormatterCollection = new MoneyFormatterCollection();
@@ -61,9 +52,6 @@ class MoneyFormatterCollectionTest extends Unit
         $this->assertSame($moneyFormatterMock, $moneyFormatterCollection->getFormatter(static::FORMATTER));
     }
 
-    /**
-     * @return void
-     */
     public function testGetFormatterWhichIsNotAddedShouldThrowException(): void
     {
         $this->expectException(FormatterNotFoundException::class);

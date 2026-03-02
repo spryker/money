@@ -19,19 +19,11 @@ class MoneyToTransferMapper extends SharedMoneyToTransferMapper
      */
     protected $currencyClient;
 
-    /**
-     * @param \Spryker\Client\Money\Dependency\Client\MoneyToCurrencyClientInterface $currencyClient
-     */
     public function __construct(MoneyToCurrencyClientInterface $currencyClient)
     {
         $this->currencyClient = $currencyClient;
     }
 
-    /**
-     * @param \Money\Money $money
-     *
-     * @return \Generated\Shared\Transfer\CurrencyTransfer
-     */
     protected function getCurrencyTransfer(Money $money): CurrencyTransfer
     {
         return $this->currencyClient->fromIsoCode($money->getCurrency()->getCode());

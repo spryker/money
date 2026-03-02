@@ -61,11 +61,6 @@ class MoneyTwigPlugin extends AbstractPlugin implements TwigPluginInterface
         return $twig;
     }
 
-    /**
-     * @param \Twig\Environment $twig
-     *
-     * @return \Twig\Environment
-     */
     protected function addTwigFilters(Environment $twig): Environment
     {
         $twig->addFilter($this->getMoneyFilter());
@@ -74,9 +69,6 @@ class MoneyTwigPlugin extends AbstractPlugin implements TwigPluginInterface
         return $twig;
     }
 
-    /**
-     * @return \Twig\TwigFilter
-     */
     protected function getMoneyFilter(): TwigFilter
     {
         $moneyFactory = $this->getFactory();
@@ -109,13 +101,6 @@ class MoneyTwigPlugin extends AbstractPlugin implements TwigPluginInterface
         });
     }
 
-    /**
-     * @param mixed $money
-     * @param bool $withSymbol
-     * @param string|null $isoCode
-     *
-     * @return string
-     */
     protected function generateMoneyFilterCacheKey(mixed $money, bool $withSymbol, ?string $isoCode): string
     {
         $cacheKeyValues = [
@@ -127,9 +112,6 @@ class MoneyTwigPlugin extends AbstractPlugin implements TwigPluginInterface
         return md5(implode('-', $cacheKeyValues));
     }
 
-    /**
-     * @return \Twig\TwigFilter
-     */
     protected function getMoneyRawFilter(): TwigFilter
     {
         $moneyFactory = $this->getFactory();
@@ -172,9 +154,6 @@ class MoneyTwigPlugin extends AbstractPlugin implements TwigPluginInterface
         throw new WrongMoneyValueTypeException(sprintf(static::WRONG_MONEY_TYPE_ERROR_MESSAGE, static::class, gettype($money)));
     }
 
-    /**
-     * @return \Spryker\Shared\Money\Builder\MoneyBuilderInterface
-     */
     protected function getMoneyBuilder(): MoneyBuilderInterface
     {
         if (static::$moneyBuilder === null) {
@@ -184,11 +163,6 @@ class MoneyTwigPlugin extends AbstractPlugin implements TwigPluginInterface
         return static::$moneyBuilder;
     }
 
-    /**
-     * @param mixed $money
-     *
-     * @return string
-     */
     protected function getMoneyValue(mixed $money): string
     {
         if ($money instanceof MoneyTransfer) {

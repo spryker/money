@@ -151,17 +151,11 @@ class MoneyBusinessFactory extends AbstractBusinessFactory
         return new DecimalToIntegerConverter();
     }
 
-    /**
-     * @return \Spryker\Zed\Money\Dependency\Facade\MoneyToLocaleFacadeInterface
-     */
     public function getLocaleFacade(): MoneyToLocaleFacadeInterface
     {
         return $this->getProvidedDependency(MoneyDependencyProvider::FACADE_LOCALE);
     }
 
-    /**
-     * @return \Spryker\Zed\Money\Dependency\Facade\MoneyToStoreInterface
-     */
     public function getStoreFacade(): MoneyToStoreInterface
     {
         return $this->getProvidedDependency(MoneyDependencyProvider::FACADE_STORE);

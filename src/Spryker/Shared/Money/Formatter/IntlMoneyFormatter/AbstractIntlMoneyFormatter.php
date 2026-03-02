@@ -36,10 +36,6 @@ abstract class AbstractIntlMoneyFormatter implements MoneyFormatterInterface
      */
     protected $currentlocale;
 
-    /**
-     * @param \Spryker\Shared\Money\Mapper\TransferToMoneyMapperInterface $transferToMoneyConverter
-     * @param string|null $currentLocale
-     */
     public function __construct(
         TransferToMoneyMapperInterface $transferToMoneyConverter,
         ?string $currentLocale = null
@@ -78,9 +74,6 @@ abstract class AbstractIntlMoneyFormatter implements MoneyFormatterInterface
         return $this->getCurrentLocale();
     }
 
-    /**
-     * @return string
-     */
     protected function getCurrentLocale(): string
     {
         if ($this->currentlocale !== null) {

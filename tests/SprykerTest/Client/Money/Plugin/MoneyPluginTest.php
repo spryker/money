@@ -63,9 +63,6 @@ class MoneyPluginTest extends Unit
      */
     protected $tester;
 
-    /**
-     * @return void
-     */
     protected function setUp(): void
     {
         parent::setUp();
@@ -74,9 +71,6 @@ class MoneyPluginTest extends Unit
         $this->tester->setDependency(CurrencyDependencyProvider::CLIENT_STORE, $this->createCurrencyToStoreClientMock());
     }
 
-    /**
-     * @return void
-     */
     public function testFromIntegerShouldReturnMoneyTransfer(): void
     {
         $moneyPlugin = new MoneyPlugin();
@@ -86,9 +80,6 @@ class MoneyPluginTest extends Unit
         $this->assertSame(static::AMOUNT_STRING, $moneyTransfer->getAmount());
     }
 
-    /**
-     * @return void
-     */
     public function testFromFloatShouldReturnMoneyTransfer(): void
     {
         $moneyPlugin = new MoneyPlugin();
@@ -98,9 +89,6 @@ class MoneyPluginTest extends Unit
         $this->assertSame(static::AMOUNT_STRING, $moneyTransfer->getAmount());
     }
 
-    /**
-     * @return void
-     */
     public function testFromStringShouldReturnMoneyTransfer(): void
     {
         $moneyPlugin = new MoneyPlugin();
@@ -110,9 +98,6 @@ class MoneyPluginTest extends Unit
         $this->assertSame(static::AMOUNT_STRING, $moneyTransfer->getAmount());
     }
 
-    /**
-     * @return void
-     */
     public function testGetMoneyShouldReturnMoneyTransferWithConfiguredDefaultCurrency(): void
     {
         $moneyPlugin = new MoneyPlugin();
@@ -124,9 +109,6 @@ class MoneyPluginTest extends Unit
         $this->assertSame(static::CURRENCY_EUR, $moneyTransfer->getCurrency()->getCode());
     }
 
-    /**
-     * @return void
-     */
     public function testGetMoneyShouldReturnMoneyTransferWithPassedCurrency(): void
     {
         $moneyPlugin = new MoneyPlugin();
@@ -139,9 +121,6 @@ class MoneyPluginTest extends Unit
         $this->assertSame($isoCode, $moneyTransfer->getCurrency()->getCode());
     }
 
-    /**
-     * @return void
-     */
     public function testFormatWithSymbolShouldReturnFormattedStringWithCurrencySymbol(): void
     {
         $moneyPlugin = new MoneyPlugin();
@@ -150,9 +129,6 @@ class MoneyPluginTest extends Unit
         $this->assertSame('10,00 €', $moneyPlugin->formatWithSymbol($moneyTransfer));
     }
 
-    /**
-     * @return void
-     */
     public function testFormatWithoutSymbolShouldReturnFormattedStringWithoutCurrencySymbol(): void
     {
         $moneyPlugin = new MoneyPlugin();
@@ -179,9 +155,6 @@ class MoneyPluginTest extends Unit
         $this->assertSame($expectedAmount, $moneyPlugin->parse($value, $currencyTransfer)->getAmount());
     }
 
-    /**
-     * @return array
-     */
     public function parseData(): array
     {
         return [
@@ -193,9 +166,6 @@ class MoneyPluginTest extends Unit
         ];
     }
 
-    /**
-     * @return void
-     */
     public function testConvertIntegerToDecimalShouldReturnFloat(): void
     {
         $moneyPlugin = new MoneyPlugin();
@@ -204,9 +174,6 @@ class MoneyPluginTest extends Unit
         $this->assertSame(10.00, $converted);
     }
 
-    /**
-     * @return void
-     */
     public function testConvertDecimalToIntegerShouldReturnInt(): void
     {
         $moneyPlugin = new MoneyPlugin();
