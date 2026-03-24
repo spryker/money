@@ -27,16 +27,22 @@ use Spryker\Zed\Money\MoneyDependencyProvider;
  */
 class MoneyBusinessFactory extends AbstractBusinessFactory
 {
+    protected static ?MoneyBuilder $moneyBuilder = null;
+
     /**
      * @return \Spryker\Shared\Money\Builder\MoneyBuilder
      */
     public function createMoneyBuilder()
     {
-        return new MoneyBuilder(
-            $this->createMoneyToTransferMapper(),
-            $this->createDecimalToIntegerConverter(),
-            $this->getStoreFacade()->getCurrentStore(true)->getDefaultCurrencyIsoCode(),
-        );
+        if (!static::$moneyBuilder) {
+            static::$moneyBuilder = new MoneyBuilder(
+                $this->createMoneyToTransferMapper(),
+                $this->createDecimalToIntegerConverter(),
+                $this->getStoreFacade()->getCurrentStore(true)->getDefaultCurrencyIsoCode(),
+            );
+        }
+
+        return static::$moneyBuilder;
     }
 
     /**
