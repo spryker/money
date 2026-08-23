@@ -33,7 +33,6 @@ class MoneyCommunicationTester extends Actor
     {
         $moneyFormatter = new ReflectionClass(IntlMoneyFormatterWithoutCurrency::class);
         $localeProperty = $moneyFormatter->getProperty('currentLocale');
-        $localeProperty->setAccessible(true);
         $localeProperty->setValue($moneyFormatter, null);
     }
 }
