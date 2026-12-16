@@ -8,6 +8,7 @@
 namespace Spryker\Shared\Money\Mapper;
 
 use Generated\Shared\Transfer\MoneyTransfer;
+use InvalidArgumentException;
 use Money\Currency;
 use Money\Money;
 
@@ -16,13 +17,20 @@ class TransferToMoneyMapper implements TransferToMoneyMapperInterface
     /**
      * @param \Generated\Shared\Transfer\MoneyTransfer $moneyTransfer
      *
+     * @throws \InvalidArgumentException
+     *
      * @return \Money\Money
      */
     public function convert(MoneyTransfer $moneyTransfer)
     {
-        return new Money(
-            $moneyTransfer->getAmount(),
-            new Currency($moneyTransfer->getCurrency()->getCode()),
-        );
+        /** @var numeric-string $amount */
+        $amount = $moneyTransfer->getAmount();
+        $currencyCode = $moneyTransfer->getCurrency()->getCode();
+
+        if ($currencyCode === null || $currencyCode === '') {
+            throw new InvalidArgumentException('Currency ISO code must not be empty.');
+        }
+
+        return new Money($amount, new Currency($currencyCode));
     }
 }

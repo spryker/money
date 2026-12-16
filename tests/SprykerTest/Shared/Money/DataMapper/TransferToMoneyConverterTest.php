@@ -10,6 +10,7 @@ namespace SprykerTest\Shared\Money\DataMapper;
 use Codeception\Test\Unit;
 use Generated\Shared\Transfer\CurrencyTransfer;
 use Generated\Shared\Transfer\MoneyTransfer;
+use InvalidArgumentException;
 use Money\Money;
 use Spryker\Shared\Money\Mapper\TransferToMoneyMapper;
 
@@ -50,5 +51,33 @@ class TransferToMoneyConverterTest extends Unit
         $this->assertInstanceOf(Money::class, $money);
         $this->assertSame((string)static::AMOUNT, $money->getAmount());
         $this->assertSame(static::CURRENCY, $money->getCurrency()->getCode());
+    }
+
+    /**
+     * @dataProvider emptyCurrencyCodeDataProvider
+     */
+    public function testConvertWithEmptyCurrencyCodeShouldThrowInvalidArgumentException(?string $currencyCode): void
+    {
+        // Arrange
+        $moneyTransfer = (new MoneyTransfer())
+            ->setAmount(static::AMOUNT)
+            ->setCurrency((new CurrencyTransfer())->setCode($currencyCode));
+
+        // Expect
+        $this->expectException(InvalidArgumentException::class);
+
+        // Act
+        (new TransferToMoneyMapper())->convert($moneyTransfer);
+    }
+
+    /**
+     * @return array<string, array<string|null>>
+     */
+    public static function emptyCurrencyCodeDataProvider(): array
+    {
+        return [
+            'null currency code' => [null],
+            'empty currency code' => [''],
+        ];
     }
 }

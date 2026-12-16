@@ -49,6 +49,13 @@
         "priority": "2"
     },
     {
+        "fileName": "src/Spryker/Shared/Money/Dependency/Parser/MoneyToParserInterface.php",
+        "description": "Bridges: The bridge interface has incorrect method signature for `parse()`. 1 params expected but got 2. Got `$money` but expected to be `string $money`. Got `$isoCode` but expected to be `?Money\\Currency $fallbackCurrency`. Missed return type. That violates the rule \"All bridge interface methods must have exactly the same or more strict signature as their parent\"",
+        "rule": "BridgeMethodsInterfaceRule",
+        "ruleset": "Spryker",
+        "priority": "2"
+    },
+    {
         "fileName": "src/Spryker/Yves/Money/Dependency/Client/MoneyToLocaleClientInterface.php",
         "description": "Bridges: The bridge interface has incorrect method signature for `getCurrentLocale()`. Missed return type. That violates the rule \"All bridge interface methods must have exactly the same or more strict signature as their parent\"",
         "rule": "BridgeMethodsInterfaceRule",

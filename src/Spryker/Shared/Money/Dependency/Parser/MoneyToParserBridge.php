@@ -7,6 +7,8 @@
 
 namespace Spryker\Shared\Money\Dependency\Parser;
 
+use Money\Currency;
+
 class MoneyToParserBridge implements MoneyToParserInterface
 {
     /**
@@ -24,12 +26,14 @@ class MoneyToParserBridge implements MoneyToParserInterface
 
     /**
      * @param string $money
-     * @param string $isoCode
+     * @param string|null $isoCode
      *
      * @return \Money\Money
      */
     public function parse($money, $isoCode)
     {
-        return $this->parser->parse($money, $isoCode);
+        $currency = $isoCode ? new Currency($isoCode) : null;
+
+        return $this->parser->parse($money, $currency);
     }
 }

@@ -10,6 +10,7 @@ namespace SprykerTest\Shared\Money\Builder;
 use Codeception\Test\Unit;
 use Generated\Shared\Transfer\CurrencyTransfer;
 use Generated\Shared\Transfer\MoneyTransfer;
+use InvalidArgumentException;
 use Money\Money;
 use Spryker\Shared\Money\Builder\MoneyBuilder;
 use Spryker\Shared\Money\Builder\MoneyBuilderInterface;
@@ -50,6 +51,8 @@ class MoneyBuilderTest extends Unit
      * @var string
      */
     public const OTHER_CURRENCY = 'USD';
+
+    protected const string AMOUNT_NOT_NUMERIC = '1000abc';
 
     public function testConstruct(): void
     {
@@ -141,6 +144,42 @@ class MoneyBuilderTest extends Unit
 
         $moneyBuilder = $this->getMoneyBuilder();
         $moneyBuilder->fromString(static::AMOUNT_STRING . '.00');
+    }
+
+    public function testFromStringWithNotNumericStringShouldThrowInvalidAmountArgumentException(): void
+    {
+        // Arrange
+        $moneyBuilder = $this->getMoneyBuilder();
+
+        // Expect
+        $this->expectException(InvalidAmountArgumentException::class);
+
+        // Act
+        $moneyBuilder->fromString(static::AMOUNT_NOT_NUMERIC);
+    }
+
+    public function testFromIntegerWithEmptyDefaultIsoCodeShouldThrowInvalidArgumentException(): void
+    {
+        // Arrange
+        $moneyBuilder = new MoneyBuilder($this->getMoneyToTransferConverterMock(), new DecimalToIntegerConverter(), '');
+
+        // Expect
+        $this->expectException(InvalidArgumentException::class);
+
+        // Act
+        $moneyBuilder->fromInteger(static::AMOUNT_INTEGER);
+    }
+
+    public function testFromIntegerWithNullDefaultIsoCodeShouldThrowInvalidArgumentException(): void
+    {
+        // Arrange
+        $moneyBuilder = new MoneyBuilder($this->getMoneyToTransferConverterMock(), new DecimalToIntegerConverter(), null);
+
+        // Expect
+        $this->expectException(InvalidArgumentException::class);
+
+        // Act
+        $moneyBuilder->fromInteger(static::AMOUNT_INTEGER);
     }
 
     /**

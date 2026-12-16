@@ -7,6 +7,7 @@
 
 namespace Spryker\Shared\Money\Builder;
 
+use InvalidArgumentException;
 use Money\Currency;
 use Money\Money;
 use Spryker\Shared\Money\Converter\DecimalToIntegerConverterInterface;
@@ -26,7 +27,7 @@ class MoneyBuilder implements MoneyBuilderInterface
     protected $decimalToIntegerConverter;
 
     /**
-     * @var string
+     * @var string|null
      */
     protected $defaultIsoCode;
 
@@ -119,11 +120,15 @@ class MoneyBuilder implements MoneyBuilderInterface
             throw new InvalidAmountArgumentException('Amount as string should not contain decimals or a thousand separator!');
         }
 
+        if (!is_numeric($amount)) {
+            throw new InvalidAmountArgumentException(sprintf('Amount "%s" is not numeric.', $amount));
+        }
+
         return $this->getMoney($amount, $isoCode);
     }
 
     /**
-     * @param string|int $amount
+     * @param numeric-string|int $amount
      * @param string|null $isoCode
      *
      * @return \Generated\Shared\Transfer\MoneyTransfer
@@ -139,6 +144,8 @@ class MoneyBuilder implements MoneyBuilderInterface
     /**
      * @param string|null $isoCode
      *
+     * @throws \InvalidArgumentException
+     *
      * @return \Money\Currency
      */
     protected function getCurrency($isoCode = null)
@@ -147,11 +154,15 @@ class MoneyBuilder implements MoneyBuilderInterface
             $isoCode = $this->defaultIsoCode;
         }
 
+        if ($isoCode === null || $isoCode === '') {
+            throw new InvalidArgumentException('Currency ISO code must not be empty.');
+        }
+
         return new Currency($isoCode);
     }
 
     /**
-     * @param string|int $amount
+     * @param numeric-string|int $amount
      * @param \Money\Currency $isoCode
      *
      * @return \Money\Money
